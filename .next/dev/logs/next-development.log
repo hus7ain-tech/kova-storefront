@@ -1,0 +1,3 @@
+{"timestamp":"00:00:03.766","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:02:24.413","source":"Server","level":"LOG","message":"✓ Compiled in 966ms"}
+{"timestamp":"00:03:07.153","source":"Server","level":"LOG","message":"✓ Compiled in 195ms"}

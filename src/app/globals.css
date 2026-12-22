@@ -1,0 +1,1178 @@
+@import "tailwindcss";
+
+:root {
+  /* Surface & Canvas Palette (design-system.md §1.1) */
+  --color-canvas-light: #ffffff;
+  --color-canvas-neutral: #ececec;
+  --color-canvas-subtle: #f4f4f5;
+  --color-canvas-warm: #f4f2ee;
+  --color-canvas-muted: #e4e4e4;
+  --color-canvas-dark: #000000;
+
+  /* Ink Hierarchy (design-system.md §1.7) */
+  --color-ink-primary: #000000;
+  --color-ink-secondary: rgba(0, 0, 0, 0.75);
+  --color-ink-muted: #615e5e;
+  --color-ink-soft: rgba(0, 0, 0, 0.55);
+  --color-ink-inverse: #ffffff;
+  --color-ink-champagne: #e9e1d6;
+  --color-ink-footer: #c1c0c1;
+
+  /* Accent Tokens (design-system.md §1.4) */
+  --color-accent-bronze: #cb9d76;
+  --color-accent-gold: #cea04c;
+  --color-accent-emerald: #00b67a;
+  --color-accent-action: #25d366;
+  --color-accent-action-hover: #1ebe5b;
+
+  /* Borders & Hairlines (design-system.md §1.6) */
+  --color-hairline: rgba(195, 195, 198, 0.7);
+  --color-border-neutral: #c3c4c7;
+  --color-border-subtle: rgba(0, 0, 0, 0.15);
+  --color-border-dark: rgba(255, 255, 255, 0.15);
+
+  /* Chrome & Overlays (design-system.md §1.3) */
+  --color-chrome-header: rgba(10, 10, 10, 0.62);
+  --color-chrome-subnav: rgba(255, 255, 255, 0.9);
+  --color-chrome-trigger: rgba(0, 0, 0, 0.5);
+  --color-chrome-trigger-hover: rgba(0, 0, 0, 0.72);
+
+  /* Typography Stacks (design-system.md §2.1) */
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-ui: var(--font-plus-jakarta), "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Spacing, Radii & Motion (design-system.md §4.5) */
+  --spacing-unit: 0.25rem;
+  --container-max: 1820px;
+  --radius-card: 0px;
+  --radius-control: 10px;
+  --radius-control-inner: 7px;
+  --radius-pill: 9999px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.18, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-ui: 300ms;
+  --duration-sweep: 550ms;
+  --duration-reveal: 700ms;
+}
+
+@theme inline {
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-ui);
+  --color-paper: var(--color-canvas-light);
+  --color-stone: var(--color-canvas-neutral);
+  --color-onyx: var(--color-canvas-dark);
+  --color-bronze: var(--color-accent-bronze);
+  --color-gold: var(--color-accent-gold);
+  --color-champagne: var(--color-ink-champagne);
+  --color-muted: var(--color-ink-muted);
+  --color-subtle: var(--color-canvas-subtle);
+}
+
+/* Lenis Smooth Scroll Integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-canvas-light);
+  color: var(--color-ink-primary);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Global accessible focus ring (design-system.md §1.4) */
+:focus-visible {
+  outline: 2px solid var(--color-accent-bronze);
+  outline-offset: 2px;
+}
+
+/* Global container matching 1820px max-width & responsive padding (design-system.md §3) */
+.kova-wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@media (min-width: 768px) {
+  .kova-wrap {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kova-wrap {
+    padding-inline: 64px;
+  }
+}
+
+/* Editorial Display Typography Helpers (design-system.md §2.2) */
+.font-editorial {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-synthesis: none;
+}
+
+.kova-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kova-micro-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   1. Loading Screen / Preloader (.kova-ldr)
+   ========================================================================== */
+.kova-ldr {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.9s var(--ease-curtain), opacity 0.5s ease;
+}
+
+.kova-ldr.is-out {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+@keyframes kova-ldr-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.kova-ldr > * {
+  animation: kova-ldr-in 0.35s ease both;
+}
+
+.kova-ldr__n {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 88px;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .kova-ldr__n {
+    font-size: 128px;
+  }
+}
+
+.kova-ldr__bar {
+  width: min(320px, 70vw);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.kova-ldr__bar > span {
+  position: absolute;
+  inset: 0;
+  background: #cb9d76;
+  transform-origin: left;
+  transition: transform 0.14s linear;
+}
+
+.kova-ldr__t {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   2. Fixed Header Shrink & Sticky Sub-Navigation
+   ========================================================================== */
+.kova-hdr {
+  transition: background-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.kova-hdr__inner {
+  height: 80px;
+  transition: height 0.45s var(--ease-editorial);
+}
+
+@media (min-width: 768px) {
+  .kova-hdr__inner {
+    height: 120px;
+  }
+}
+
+html.kova-scrolled .kova-hdr {
+  background-color: rgba(10, 10, 10, 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.kova-scrolled .kova-hdr__inner {
+  height: 72px;
+}
+
+@media (min-width: 768px) {
+  html.kova-scrolled .kova-hdr__inner {
+    height: 80px;
+  }
+}
+
+.kova-subnav {
+  top: 0;
+  transition: top 0.45s var(--ease-editorial);
+}
+
+html.kova-scrolled .kova-subnav {
+  top: 72px;
+}
+
+@media (min-width: 768px) {
+  html.kova-scrolled .kova-subnav {
+    top: 80px;
+  }
+}
+
+/* ==========================================================================
+   3. Hero Entrance & Scroll-Driven Parallax
+   ========================================================================== */
+@keyframes kova-hero-zoom {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes kova-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.kova-hero-go .kova-hero-img {
+  animation: kova-hero-zoom 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html.kova-hero-go .kova-hero-in {
+  animation: kova-hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html.kova-hero-go .kova-d1 {
+  animation-delay: 0.12s;
+}
+html.kova-hero-go .kova-d2 {
+  animation-delay: 0.24s;
+}
+html.kova-hero-go .kova-d3 {
+  animation-delay: 0.36s;
+}
+
+@supports (animation-timeline: view()) {
+  @keyframes kova-par {
+    0% {
+      transform: translateY(-6%) scale(1.14);
+    }
+    100% {
+      transform: translateY(6%) scale(1.14);
+    }
+  }
+  .kova-par {
+    animation: kova-par linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+/* ==========================================================================
+   4. IntersectionObserver Scroll-Reveal System ([data-aos])
+   ========================================================================== */
+[data-aos] {
+  --kova-aos-y: 40px;
+  --kova-aos-x: 32px;
+}
+
+@media (max-width: 767px) {
+  [data-aos] {
+    --kova-aos-y: 24px;
+    --kova-aos-x: 20px;
+  }
+}
+
+html.kova-aos [data-aos]:not(.kova-aos-in) {
+  opacity: 0;
+}
+
+html.kova-aos [data-aos].kova-aos-in {
+  animation: kova-aos-up 0.8s var(--ease-editorial) calc(var(--kova-aos-d, 0) * 90ms) backwards;
+}
+
+html.kova-aos [data-aos="fade-right"].kova-aos-in {
+  animation-name: kova-aos-right;
+}
+
+html.kova-aos [data-aos="fade-left"].kova-aos-in {
+  animation-name: kova-aos-left;
+}
+
+html.kova-aos [data-aos="zoom-in"].kova-aos-in {
+  animation-name: kova-aos-zoom;
+}
+
+html.kova-aos [data-aos="fade"].kova-aos-in {
+  animation-name: kova-aos-fade;
+}
+
+html.kova-aos [data-aos="clip"].kova-aos-in {
+  animation-name: kova-aos-clip;
+  animation-duration: 1s;
+}
+
+[data-aos][data-aos-delay="1"] {
+  --kova-aos-d: 1;
+}
+[data-aos][data-aos-delay="2"] {
+  --kova-aos-d: 2;
+}
+[data-aos][data-aos-delay="3"] {
+  --kova-aos-d: 3;
+}
+[data-aos][data-aos-delay="4"] {
+  --kova-aos-d: 4;
+}
+
+@keyframes kova-aos-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--kova-aos-y), 0);
+  }
+}
+
+@keyframes kova-aos-right {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--kova-aos-x) * -1), 0, 0);
+  }
+}
+
+@keyframes kova-aos-left {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--kova-aos-x), 0, 0);
+  }
+}
+
+@keyframes kova-aos-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes kova-aos-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes kova-aos-clip {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ==========================================================================
+   5. Animated Menu & Floating Control Buttons (.mb, .mb-open, .mb-close, .mb-top)
+   ========================================================================== */
+.mb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 6px 0 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.35s ease, color 0.35s ease, padding 0.35s ease, transform 0.45s var(--ease-editorial), opacity 0.45s var(--ease-editorial);
+}
+
+@media (min-width: 768px) {
+  .mb {
+    height: 48px;
+    padding: 0 8px 0 18px;
+    gap: 14px;
+    font-size: 16px;
+  }
+}
+
+.mb-open {
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.mb-open:hover {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.mb-ic {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .mb-ic {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.mb-ic i {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.5s var(--ease-editorial), left 0.4s var(--ease-editorial), top 0.5s var(--ease-editorial);
+}
+
+@media (min-width: 768px) {
+  .mb-ic i {
+    left: 4px;
+    right: 4px;
+  }
+}
+
+.mb-open .mb-ic i:nth-child(1) {
+  top: 9px;
+}
+.mb-open .mb-ic i:nth-child(2) {
+  top: 14px;
+}
+
+@media (min-width: 768px) {
+  .mb-open .mb-ic i:nth-child(1) {
+    top: 12px;
+  }
+  .mb-open .mb-ic i:nth-child(2) {
+    top: 19px;
+  }
+}
+
+.mb-open:hover .mb-ic i:nth-child(1) {
+  left: 8px;
+}
+
+@media (min-width: 768px) {
+  .mb-open:hover .mb-ic i:nth-child(1) {
+    left: 10px;
+  }
+}
+
+.mb-open:hover .mb-ic i:nth-child(2) {
+  transform: translateX(-3px);
+}
+
+/* Close Menu Button (.mb-close) */
+@keyframes mb-in {
+  from {
+    opacity: 0.4;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mb-x1 {
+  from {
+    transform: translateY(-3.5px) rotate(0);
+  }
+  to {
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes mb-x2 {
+  from {
+    transform: translateY(3.5px) rotate(0);
+  }
+  to {
+    transform: rotate(-45deg);
+  }
+}
+
+.mb-close {
+  height: 36px;
+  font-size: 14px;
+  padding: 4px 7px 4px 4px;
+  gap: 7px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  animation: mb-in 0.45s var(--ease-editorial) both;
+}
+
+@media (min-width: 768px) {
+  .mb-close {
+    height: 48px;
+    font-size: 16px;
+    padding: 5px 10px 5px 5px;
+    gap: 10px;
+  }
+}
+
+.mb-close .mb-chip {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #000000;
+  color: #ffffff;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .mb-close .mb-chip {
+    padding: 0 14px;
+    border-radius: 7px;
+  }
+}
+
+.mb-close .mb-ic {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 768px) {
+  .mb-close .mb-ic {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.mb-close .mb-ic i {
+  top: 9.25px;
+  left: 2px;
+  right: 2px;
+}
+
+@media (min-width: 768px) {
+  .mb-close .mb-ic i {
+    top: 12.25px;
+    left: 3px;
+    right: 3px;
+  }
+}
+
+.mb-close .mb-ic i:nth-child(1) {
+  transform: rotate(45deg);
+  animation: mb-x1 0.55s var(--ease-editorial) both;
+}
+
+.mb-close .mb-ic i:nth-child(2) {
+  transform: rotate(-45deg);
+  animation: mb-x2 0.55s var(--ease-editorial) both;
+}
+
+.mb-close:hover .mb-chip {
+  background: #cb9d76;
+  color: #000000;
+}
+
+.mb-close:hover .mb-ic i {
+  animation: none;
+}
+
+.mb-close:hover .mb-ic i:nth-child(1) {
+  transform: rotate(135deg);
+}
+
+.mb-close:hover .mb-ic i:nth-child(2) {
+  transform: rotate(45deg);
+}
+
+/* Floating Scroll-to-Top Button (.mb-top) */
+.mb-top {
+  position: fixed;
+  z-index: 45;
+  right: 16px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  gap: 0;
+  font-size: 0;
+  border-radius: 50%;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .mb-top {
+    width: auto;
+    height: 48px;
+    padding: 0 8px 0 18px;
+    gap: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    right: 40px;
+    bottom: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .mb-top {
+    right: 64px;
+    bottom: 40px;
+  }
+}
+
+.mb-top.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.mb-top .mb-ic {
+  border-radius: 7px;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.mb-top .mb-ic svg {
+  transition: transform 0.5s var(--ease-editorial);
+}
+
+.mb-top:hover {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+@media (min-width: 768px) {
+  .mb-top:hover .mb-ic {
+    background: #000000;
+    color: #ffffff;
+  }
+}
+
+.mb-top:hover .mb-ic svg {
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   6. Full-Screen Split Menu Overlay (.ovl) Choreography
+   ========================================================================== */
+@keyframes ovl-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ovl-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ovl-left {
+  from {
+    transform: translate3d(-6%, 0, 0);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes ovl-link {
+  from {
+    transform: translate3d(0, 110%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes ovl-panel {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ovl-img {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.ovl {
+  animation: ovl-in 0.4s ease both;
+}
+
+.ovl .ovl-left {
+  animation: ovl-left 0.7s var(--ease-editorial) both;
+}
+
+.ovl nav li {
+  overflow: hidden;
+}
+
+.ovl nav li > button,
+.ovl nav li > a {
+  animation: ovl-link 0.8s var(--ease-editorial) both;
+}
+
+.ovl nav li:nth-child(1) > button { animation-delay: 0.1s; }
+.ovl nav li:nth-child(2) > button { animation-delay: 0.15s; }
+.ovl nav li:nth-child(3) > button { animation-delay: 0.2s; }
+.ovl nav li:nth-child(4) > button { animation-delay: 0.25s; }
+.ovl nav li:nth-child(5) > button { animation-delay: 0.3s; }
+.ovl nav li:nth-child(6) > button { animation-delay: 0.35s; }
+.ovl nav li:nth-child(7) > button { animation-delay: 0.4s; }
+
+.ovl .ovl-foot {
+  animation: ovl-in 0.6s ease 0.45s both;
+}
+
+.ovl .ovl-panels > button {
+  animation: ovl-panel 0.9s var(--ease-curtain) both;
+}
+.ovl .ovl-panels > button:nth-child(1) { animation-delay: 0.05s; }
+.ovl .ovl-panels > button:nth-child(2) { animation-delay: 0.15s; }
+.ovl .ovl-panels > button:nth-child(3) { animation-delay: 0.25s; }
+
+.ovl .ovl-panels > button > img {
+  animation: ovl-img 1.4s var(--ease-editorial) both;
+}
+
+/* Closing Choreography */
+.ovl.is-closing {
+  animation: ovl-out 0.38s ease 0.12s both;
+  pointer-events: none;
+}
+
+.ovl.is-closing nav li > button,
+.ovl.is-closing nav li > a {
+  transition: transform 0.35s cubic-bezier(0.55, 0, 0.6, 0.2), opacity 0.3s ease;
+  transform: translate3d(0, -40%, 0);
+  opacity: 0;
+  animation: none;
+}
+
+.ovl.is-closing .ovl-panels > button {
+  transition: clip-path 0.45s var(--ease-curtain);
+  clip-path: inset(0 100% 0 0);
+  animation: none;
+}
+
+/* ==========================================================================
+   7. Primary Sweep Pill CTA (design-system.md §4.1)
+   ========================================================================== */
+.kova-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 42px;
+  padding: 0 8px 0 18px;
+  gap: 11px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: color 0.45s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial), border-color 0.45s var(--ease-editorial);
+}
+
+@media (min-width: 768px) {
+  .kova-pill {
+    height: 60px;
+    padding: 0 12px 0 28px;
+    gap: 16px;
+    font-size: 17px;
+  }
+}
+
+.kova-pill--compact {
+  height: 40px;
+  padding: 0 6px 0 20px;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.kova-pill--bento {
+  height: 48px;
+  padding: 0 8px 0 24px;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.kova-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-sweep) var(--ease-editorial);
+}
+
+.kova-pill:hover::before,
+.kova-pill:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.kova-pill__ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  transition: background-color 0.45s var(--ease-editorial), color 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial);
+}
+
+@media (min-width: 768px) {
+  .kova-pill:not(.kova-pill--compact):not(.kova-pill--bento) .kova-pill__ic {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.kova-pill:hover .kova-pill__ic,
+.kova-pill:focus-visible .kova-pill__ic {
+  transform: translateX(3px);
+}
+
+.kova-pill--dark {
+  background-color: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #000000;
+}
+.kova-pill--dark::before {
+  background-color: #ffffff;
+}
+.kova-pill--dark .kova-pill__ic {
+  background-color: #ffffff;
+  color: #000000;
+}
+.kova-pill--dark:hover,
+.kova-pill--dark:focus-visible {
+  color: #000000;
+}
+.kova-pill--dark:hover .kova-pill__ic,
+.kova-pill--dark:focus-visible .kova-pill__ic {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.kova-pill--light {
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+.kova-pill--light::before {
+  background-color: #000000;
+}
+.kova-pill--light .kova-pill__ic {
+  background-color: #000000;
+  color: #ffffff;
+}
+.kova-pill--light:hover,
+.kova-pill--light:focus-visible {
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.kova-pill--light:hover .kova-pill__ic,
+.kova-pill--light:focus-visible .kova-pill__ic {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.kova-pill--outline-dark {
+  background-color: transparent;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.kova-pill--outline-dark::before {
+  background-color: #ffffff;
+}
+.kova-pill--outline-dark .kova-pill__ic {
+  background-color: #ffffff;
+  color: #000000;
+}
+.kova-pill--outline-dark:hover,
+.kova-pill--outline-dark:focus-visible {
+  color: #000000;
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+.kova-pill--outline-dark:hover .kova-pill__ic,
+.kova-pill--outline-dark:focus-visible .kova-pill__ic {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.kova-pill--outline-light {
+  background-color: transparent;
+  color: #000000;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+.kova-pill--outline-light::before {
+  background-color: #000000;
+}
+.kova-pill--outline-light .kova-pill__ic {
+  background-color: #000000;
+  color: #ffffff;
+}
+.kova-pill--outline-light:hover,
+.kova-pill--outline-light:focus-visible {
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #000000;
+}
+.kova-pill--outline-light:hover .kova-pill__ic,
+.kova-pill--outline-light:focus-visible .kova-pill__ic {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Light Card Shine & Subtle Scale Tile */
+.kova-tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #ffffff;
+  transform-origin: center center;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0), 0 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    transform 0.45s var(--ease-editorial),
+    box-shadow 0.45s var(--ease-editorial);
+}
+
+.kova-tile::before,
+.kova-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-editorial);
+}
+
+.kova-tile::before {
+  background: linear-gradient(
+    135deg,
+    #fafaf9 0%,
+    #f2f1ee 52%,
+    #f6f4f0 100%
+  );
+}
+
+.kova-tile::after {
+  background:
+    radial-gradient(
+      320px circle at var(--shine-x, 72%) var(--shine-y, 24%),
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.72) 30%,
+      rgba(255, 255, 255, 0.14) 56%,
+      transparent 76%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 16%,
+      rgba(255, 255, 255, 0.68) 44%,
+      rgba(255, 255, 255, 0.94) 50%,
+      rgba(255, 255, 255, 0.28) 56%,
+      transparent 76%
+    );
+}
+
+.kova-tile:hover {
+  transform: scale(1.022);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.14),
+    0 14px 30px -16px rgba(0, 0, 0, 0.10);
+}
+
+.kova-tile:hover::before,
+.kova-tile:hover::after {
+  opacity: 1;
+}
+
+/* Testimonial Card Bottom Bronze-Gold Bar (design-system.md §4.2) */
+.kova-quote-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.kova-quote-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, #cb9d76 0%, #cea04c 50%, #cb9d76 100%);
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform var(--duration-reveal) var(--ease-editorial);
+}
+
+.kova-quote-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Footer Architectural 64px Grid Pattern (design-system.md §1.1) */
+.kova-footer-grid {
+  position: relative;
+  background-color: #000000;
+}
+
+.kova-footer-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Hero Dual Scrims (design-system.md §1.2) */
+.kova-hero-scrim {
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.4) 100%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 55%, transparent 100%);
+}
+
+/* Banner Dual Scrims (design-system.md §1.2) */
+.kova-banner-scrim {
+  background:
+    linear-gradient(to right, #000000 0%, rgba(0, 0, 0, 0.82) 50%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kova-ldr {
+    transition: opacity 0.3s ease;
+  }
+  .kova-ldr.is-out {
+    clip-path: none;
+    opacity: 0;
+  }
+  html.kova-aos [data-aos]:not(.kova-aos-in) {
+    opacity: 1 !important;
+  }
+  .kova-tile:hover {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
